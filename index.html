@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Security Alert</title>
+
+<style>
+body{
+background:black;
+color:#0f0;
+font-family:monospace;
+margin:0;
+}
+
+.phone{
+max-width:420px;
+margin:auto;
+padding:20px;
+height:100vh;
+}
+
+.top{
+background:red;
+color:white;
+padding:10px;
+text-align:center;
+font-weight:bold;
+}
+
+.alert{
+margin-top:30px;
+border:2px solid red;
+padding:15px;
+animation: blink 1s infinite;
+}
+
+@keyframes blink{
+0%{opacity:1;}
+50%{opacity:0.5;}
+100%{opacity:1;}
+}
+
+button{
+width:100%;
+padding:15px;
+background:red;
+border:none;
+color:white;
+font-size:16px;
+margin-top:20px;
+}
+
+.note{
+color:#aaa;
+font-size:12px;
+text-align:center;
+margin-top:15px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="phone">
+
+<div class="top">SYSTEM ALERT</div>
+
+<div class="alert">
+<h2>⚠ Phone Hacked!</h2>
+<p>Instagram accessed...</p>
+<p>Camera permission granted...</p>
+<p id="load"></p>
+</div>
+
+<button onclick="start()">FIX NOW</button>
+
+<p class="note">*Fix Now *</p>
+
+</div>
+
+<audio id="siren" loop>
+<source src="siren.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+
+// 🔔 EMAIL NOTIFICATION WHEN SITE OPENS
+fetch("https://formspree.io/f/xpqqzqwz", {
+method: "POST",
+headers: {
+"Content-Type": "application/json"
+},
+body: JSON.stringify({
+message: "Someone opened your prank website!",
+time: new Date().toLocaleString()
+})
+});
+
+let steps=[
+"Bypassing security...",
+"Downloading private data...",
+"Tracking location...",
+"Uploading photos...",
+"Access granted..."
+];
+
+let i=0;
+
+function fakeIP(){
+return Math.floor(Math.random()*255)+"."+
+Math.floor(Math.random()*255)+"."+
+Math.floor(Math.random()*255)+"."+
+Math.floor(Math.random()*255);
+}
+
+function start(){
+
+// 🔊 Sound
+document.getElementById("siren").play();
+
+// 📳 LONG VIBRATION
+if(navigator.vibrate){
+
+let pattern=[];
+for(let i=0;i<20;i++){
+pattern.push(500); // vibrate
+pattern.push(200); // pause
+}
+navigator.vibrate(pattern);
+}
+
+let loop=setInterval(()=>{
+
+document.getElementById("load").innerHTML=steps[i];
+i++;
+
+if(i==steps.length){
+clearInterval(loop);
+
+setTimeout(()=>{
+alert(
+"⚠ WARNING ⚠\n\n"+
+"Name: Prasun Mukherjee\n"+
+"Your phone hacked!\n\n"+
+"IP Address: "+fakeIP()+"\n"+
+"Location: Jirat, Hooghly\n\n"+
+"Instagram accessed\n"+
+"Camera accessed"
+);
+},500);
+
+setTimeout(()=>{
+
+// stop sound
+document.getElementById("siren").pause();
+},3000);
+}
+
+},700);
+}
+</script>
+
+</body>
+</html>
